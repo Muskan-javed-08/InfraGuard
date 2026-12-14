@@ -1,0 +1,47 @@
+============================================
+              INFRAGUARD AI
+       INSPECTION REPORT
+============================================
+
+BRIDGE INFORMATION
+Bridge ID: 101
+Bridge Name: gpo bridge
+Location: Rawalpindi
+Bridge Type: Road bridge
+
+--------------------------------------------
+DAMAGE REPORT SUMMARY
+--------------------------------------------
+Total Damage Reports: 2
+Highest Reported Severity: MEDIUM
+Risk Score: 65/100
+Risk Category: MEDIUM
+
+--------------------------------------------
+RECORDED DAMAGE DETAILS
+--------------------------------------------
+
+Report ID: 1
+Damage Type: pothole
+Severity: LOW
+Description: not any
+
+Report ID: 3
+Damage Type: cracks
+Severity: MEDIUM
+Description: not any
+
+--------------------------------------------
+MAINTENANCE RECOMMENDATION
+--------------------------------------------
+Professional inspection should be scheduled.
+
+IMPORTANT DISCLAIMER
+This report is generated using recorded user inputs and
+a demonstration-based risk scoring formula. It is not an
+AI structural diagnosis, certified safety assessment, or
+replacement for inspection by qualified engineers.
+
+============================================
+         END OF INSPECTION REPORT
+============================================

@@ -1,0 +1,9 @@
+101|gpo bridge|Rawalpindi|Road bridge|Bridge|0|0
+102|abc bridge|islamabad|sea bridge|Bridge|0|0
+103|lmo bridge|multan|road bridge|Bridge|0|0
+1|kacheri road|rwp|concreate|Road|33.67|876.34
+104|qwe bridge|multan|steel|Bridge|0|0
+105|muskan javed|rawlpindiu|concrete|Bridge|0|0
+106|Bridge|dfg|kartachi|concrete|0|0
+50|Road|kalma road|rwp|concreate|0|0
+51|Road|tench road|rwp|concreate|0|0

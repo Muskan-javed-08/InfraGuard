@@ -1,0 +1,8 @@
+1|101|Not recorded|pothole|Not recorded|LOW|Not recorded|not any|No image
+2|102|Not recorded|cracks|Not recorded|HIGH|Not recorded|not any|No image
+3|101|Not recorded|cracks|Not recorded|MEDIUM|Not recorded|not any|No image
+4|106|2026-12-13|Corrosion|on the left  side of brigge|HIGH|muskan|not any|bridge.JFIF
+5|106|2026-12-12|Crack|on the bridge|HIGH|muskan|not any|brigde.JFIF
+6|106|2026-12-13|Pothole|inside the bridge|HIGH|musdkan|not any|bridge2.JFIF
+7|50|2026-12-13|Pothole|on the differrnt location|LOW|muskan|not any|damage1.JFIF
+8|50|2026-12-14|Pothole|rwp|MEDIUM|muskan|not any|damage2.JFIF

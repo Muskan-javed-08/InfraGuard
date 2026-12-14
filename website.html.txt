@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InfraGuard | Bridge and road inspection priority</title>
+<meta name="claude:search" content="InfraGuard website for tracking bridge and road damage. Register structures, log inspections, and see a ranked list of which structure needs an inspector first, with risk scores, alerts, recommendations and a copyable inspection report. Clean navy and amber dashboard, similar to an engineering asset-management tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f6f9;--sf:#fff;--ink:#0f1b2d;--mu:#5b6778;--ln:#dde2ea;--br:#0f1b2d;--brt:#fff;--am:#f2a900;--hi:#d92d20;--md:#c77700;--lo:#1a8f5a;--na:#6b7686;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1320;--sf:#131f33;--ink:#eaf0f8;--mu:#9aa8bc;--ln:#243249;--br:#f2a900;--brt:#0f1b2d;--hi:#ff6b5e;--md:#f2a900;--lo:#3ccf91;--na:#9aa8bc}}
+:root[data-theme="dark"]{--bg:#0b1320;--sf:#131f33;--ink:#eaf0f8;--mu:#9aa8bc;--ln:#243249;--br:#f2a900;--brt:#0f1b2d;--hi:#ff6b5e;--md:#f2a900;--lo:#3ccf91;--na:#9aa8bc}
+html{scroll-behavior:smooth;scroll-padding-top:70px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.1}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--ln)}
+header .in{display:flex;align-items:center;gap:26px;height:62px}
+.lg{font:800 19px Archivo,sans-serif;display:flex;align-items:center;gap:9px;margin-right:auto}
+.lg i{width:26px;height:26px;border-radius:7px;background:var(--br);display:grid;place-items:center}
+.lg i::after{content:"";width:14px;height:7px;border:3px solid var(--am);border-bottom:0;border-radius:9px 9px 0 0}
+header a{color:var(--mu);text-decoration:none;font-weight:500;font-size:14px}
+.btn{background:var(--br);color:var(--brt)!important;border:0;border-radius:8px;padding:10px 18px;font:600 14px "IBM Plex Sans",sans-serif;text-decoration:none;display:inline-block;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)!important;border:1px solid var(--ln)}
+.btn.s{padding:6px 12px;font-size:13px}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 20px 56px}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:800}
+.hero p{color:var(--mu);font-size:18px;max-width:480px;margin:18px 0 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:22px}
+.board h3{font-size:18px;margin-bottom:4px}.board small{color:var(--mu)}
+.rk{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px 0;border-top:1px solid var(--ln)}
+.rk:first-of-type{margin-top:12px}
+.rk b{font-weight:600}.rk .bar{grid-column:1/-1}
+.bar{height:8px;border-radius:6px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.hi{--c:var(--hi)}.md{--c:var(--md)}.lo{--c:var(--lo)}.na{--c:var(--na)}
+.bar i{background:var(--c)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c)}
+h2{font-size:32px;font-weight:800;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px}
+.steps .card b{font:800 14px Archivo,sans-serif;color:var(--am);display:block;margin-bottom:8px}
+.steps h3{font-size:20px;margin-bottom:6px}.steps p{margin:0;color:var(--mu);font-size:15px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:22px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;font:600 15px "IBM Plex Sans",sans-serif;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--am)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stat{padding:16px}.stat b{font:800 32px Archivo,sans-serif;display:block;line-height:1.1;color:var(--c,var(--ink))}.stat span{color:var(--mu);font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mu);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+td .bar{width:90px;display:inline-block;vertical-align:middle;margin-right:8px}
+.two{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input,select,textarea{width:100%;margin-top:5px;border:1px solid var(--ln);border-radius:8px;padding:9px 11px;background:var(--bg);color:var(--ink);font:400 15px "IBM Plex Sans",sans-serif}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{font-size:14px;font-weight:600;margin:10px 0 0;min-height:20px}
+pre{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:16px;margin:14px 0}
+.rep{padding:12px 0;border-top:1px solid var(--ln);font-size:14px}.rep span{color:var(--mu)}
+.empty{color:var(--mu);padding:18px 0}
+footer{border-top:1px solid var(--ln);margin-top:64px;padding:26px 0;color:var(--mu);font-size:13px}
+@media (max-width:820px){.hero,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr}header nav{display:none}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.splash{position:fixed;inset:0;z-index:100;background:#0f1b2d;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
+.splash.out{opacity:0;visibility:hidden}
+.splash .mk{width:72px;height:72px;border-radius:20px;background:#f2a900;display:grid;place-items:center}
+.splash .mk::after{content:"";width:38px;height:19px;border:7px solid #0f1b2d;border-bottom:0;border-radius:24px 24px 0 0}
+.splash h1{font:800 clamp(30px,6vw,46px) Archivo,sans-serif;margin:0;color:#fff}
+.splash p{margin:0;color:#b9c4d6;max-width:320px;font-size:16px}
+.splash .ld{width:170px;height:4px;border-radius:4px;background:#ffffff26;overflow:hidden;margin-top:10px}
+.splash .ld i{display:block;height:100%;width:0;background:#f2a900;animation:ld 2.8s linear forwards}
+@keyframes ld{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.splash .ld i{animation:none;width:100%}}
+.mh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}.mh span{color:var(--mu);font-size:13px}
+.krow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.krow input{flex:1;min-width:220px;margin:0}
+#map{height:480px;border-radius:10px;border:1px solid var(--ln);overflow:hidden;background:var(--bg)}
+.pn{width:30px;height:30px;border-radius:50%;color:#fff;font:700 13px Archivo,sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px #0006}
+.lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:12px 0}.lgd i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ml button{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:center;text-align:left;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.ml button small{grid-column:2;color:var(--mu)}.ml .pn{width:26px;height:26px;font-size:12px;box-shadow:none}
+.map-scope{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.map-scope button{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 15px;font:600 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.map-scope button[aria-pressed=true]{background:var(--br);color:var(--brt);border-color:var(--br)}
+.ml button.sel{border-color:var(--am);box-shadow:0 0 0 1px var(--am)}
+.map-note{color:var(--mu);font-size:13px;margin:12px 0 0}
+
+/* ---------- Visual refresh: styling only; application data and logic unchanged ---------- */
+:root{
+  --bg:#f3f6fb;
+  --sf:#ffffff;
+  --ink:#17243b;
+  --mu:#66758d;
+  --ln:#e1e8f2;
+  --br:#263b72;
+  --brt:#ffffff;
+  --am:#19a7a1;
+  --hi:#e05252;
+  --md:#e6a23c;
+  --lo:#229b75;
+  --na:#8290a5;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(25,167,161,.09),transparent 34%),
+    radial-gradient(ellipse at 92% 8%,rgba(38,59,114,.08),transparent 30%),
+    var(--bg);
+  color:var(--ink);
+}
+header{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  box-shadow:0 4px 20px rgba(24,42,78,.06);
+}
+.lg{color:#20335f}
+.lg i{background:linear-gradient(145deg,#263b72,#19a7a1);box-shadow:0 5px 12px rgba(38,59,114,.2)}
+.lg i::after{border-color:#fff}
+header a{transition:color .2s ease}
+header a:hover{color:var(--am)}
+.btn{
+  background:linear-gradient(135deg,#263b72,#34549a);
+  border-radius:10px;
+  box-shadow:0 6px 15px rgba(38,59,114,.16);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(38,59,114,.22);filter:brightness(1.06)}
+.btn.o{box-shadow:none;background:#fff;border-color:#d7e1ef}
+.btn.o:hover{border-color:var(--am);color:#178b88!important}
+.hero{padding-top:76px;padding-bottom:70px}
+.hero h1{
+  color:#1c2d56;
+  background:linear-gradient(100deg,#1c2d56 12%,#287e89 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:#62718a}
+.card{
+  border:1px solid rgba(218,228,241,.95);
+  border-radius:18px;
+  box-shadow:0 8px 26px rgba(29,49,86,.055);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.steps .card:hover,.board.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(29,49,86,.09);border-color:#c9d9eb}
+.steps .card b{color:#159b98}
+.steps .card:nth-child(1){background:linear-gradient(145deg,#fff,#f2f8ff)}
+.steps .card:nth-child(2){background:linear-gradient(145deg,#fff,#effaf8)}
+.steps .card:nth-child(3){background:linear-gradient(145deg,#fff,#f5f3ff)}
+h2{color:#20335f}
+.tabs{border-bottom-color:#dce5f0}
+.tabs button{border-radius:10px 10px 0 0;transition:background .18s ease,color .18s ease}
+.tabs button:hover{background:#eaf1fa;color:#263b72}
+.tabs button[aria-selected=true]{color:#263b72;border-color:#19a7a1;background:#edf8f7}
+.stat{background:linear-gradient(145deg,#fff,#f7faff);border:1px solid #e3eaf4;border-radius:14px}
+.stat b{color:var(--c,#263b72)}
+th{background:#f3f7fc;color:#5c6d87}
+td{border-bottom-color:#e8edf5}
+tr:hover td{background:#f8fbff}
+input,select,textarea{background:#fbfcff;border-color:#d9e3ef;border-radius:10px;transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#19a7a1;box-shadow:0 0 0 3px rgba(25,167,161,.13)}
+pre{background:#f5f8fc;border-color:#e1e8f2}
+#map{border-radius:14px;border:1px solid #dce5f0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.map-scope button{background:#f6f8fc;border-color:#dce5f0;transition:all .18s ease}
+.map-scope button:hover{border-color:#19a7a1;color:#187f80}
+.map-scope button[aria-pressed=true]{background:linear-gradient(135deg,#263b72,#19a7a1);color:#fff;border-color:transparent;box-shadow:0 5px 12px rgba(25,120,130,.18)}
+.ml button{background:#f8faff;border-color:#e1e8f2;transition:all .18s ease}
+.ml button:hover{background:#eef6fb;border-color:#9fcacb;transform:translateY(-1px)}
+.ml button.sel{background:#eaf8f6;border-color:#19a7a1;box-shadow:0 0 0 2px rgba(25,167,161,.12)}
+.pill{background:color-mix(in srgb,var(--c) 9%,white)}
+footer{border-top-color:#dce5f0}
+.splash{background:linear-gradient(135deg,#17294f 0%,#263b72 55%,#148f91 100%)}
+.splash .mk{background:linear-gradient(145deg,#20b7ae,#72d4c6);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.splash .mk::after{border-color:#17345e}
+.splash .ld i{background:#70e0d1}
+@media(max-width:820px){
+  .hero{padding-top:44px;padding-bottom:44px}
+  h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.card,.tabs button,.ml button{transition:none}
+}
+
+
+/* ---------- InfraGuard professional dashboard layout and high-contrast theme ---------- */
+:root{
+  --bg:#e9eef5;
+  --sf:#ffffff;
+  --ink:#14233d;
+  --mu:#53647d;
+  --ln:#d4deea;
+  --br:#10264a;
+  --brt:#ffffff;
+  --am:#f0a51b;
+  --hi:#c93636;
+  --md:#bd7108;
+  --lo:#147a55;
+  --na:#64748b;
+}
+body{
+  background:linear-gradient(180deg,#e6edf6 0,#f3f6fa 360px,#edf2f7 100%);
+  color:var(--ink);
+}
+header{
+  background:#10264a;
+  border-bottom:1px solid #263d61;
+  box-shadow:0 5px 18px rgba(10,27,54,.2);
+}
+header .in{height:72px}
+.lg{color:#fff;letter-spacing:.01em}
+.lg i{
+  background:#f0a51b;
+  width:32px;height:32px;border-radius:9px;
+  box-shadow:0 4px 12px #0004;
+}
+.lg i::after{border-color:#10264a}
+header a{color:#d5dfed}
+header a:hover{color:#ffc85b}
+header .btn{
+  background:#f0a51b;color:#17243a!important;
+  box-shadow:0 5px 13px #07172e55;font-weight:700;
+}
+.hero{
+  max-width:1240px;
+  grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);
+  gap:34px;padding-top:58px;padding-bottom:54px;
+}
+.hero>div:first-child{padding:14px 0}
+.hero h1{
+  max-width:690px;color:#10264a;
+  background:none;-webkit-text-fill-color:initial;
+  font-size:clamp(39px,5vw,58px);line-height:1.06;
+}
+.hero p{color:#435671;max-width:590px;font-size:17px;line-height:1.7}
+.hero .btn{background:#102e59;color:#fff!important}
+.hero .btn.o{background:#fff;color:#102e59!important;border:1px solid #b9c8da}
+.card{
+  background:#fff;border:1px solid #d5dfeb;border-radius:15px;
+  box-shadow:0 7px 22px rgba(18,39,70,.075);
+}
+.board{
+  background:linear-gradient(145deg,#10264a 0%,#173a68 100%);
+  color:#fff;border:1px solid #25466f;
+  box-shadow:0 16px 34px rgba(13,34,65,.2);
+  padding:26px 28px;
+}
+.board h3{font-size:20px;color:#fff;letter-spacing:.01em}
+.board small{color:#c4d2e4}
+.board .rk{border-top:1px solid #ffffff25;padding:17px 0}
+.board .rk b{color:#fff;font-size:15px}
+.board .rk>span{color:#f7c15a;font-weight:700}
+.board .bar{background:#ffffff28}
+.board .bar i{background:var(--c)}
+#how,#app{max-width:1240px}
+#how{padding-top:14px}
+#how h2,#app>h2{
+  font-size:29px;color:#10264a;margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+#how h2:before,#app>h2:before{
+  content:"";display:inline-block;width:5px;height:27px;
+  border-radius:5px;background:#e6a01b;
+}
+.steps{gap:18px;margin-bottom:58px}
+.steps .card{
+  position:relative;overflow:hidden;padding:24px 24px 25px;
+  min-height:155px;border-top:4px solid #173a68;
+}
+.steps .card:nth-child(2){border-top-color:#168b83}
+.steps .card:nth-child(3){border-top-color:#d28a17}
+.steps .card b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a66a08}
+.steps h3{color:#142c50;font-size:21px}
+.steps p{color:#53647d;line-height:1.65}
+#app{
+  background:#e2eaf3;
+  border:1px solid #d2ddea;border-radius:20px;
+  padding:30px;margin-top:10px;
+  box-shadow:0 12px 32px rgba(16,38,74,.07);
+}
+#app>h2{margin-bottom:22px}
+.tabs{
+  gap:8px;border:0;margin-bottom:22px;padding:6px;
+  background:#d5dfeb;border-radius:12px;overflow-x:auto;
+}
+.tabs button{
+  border:0;border-radius:8px;padding:11px 17px;
+  color:#40536e;font-weight:700;
+}
+.tabs button:hover{background:#edf3fa;color:#10264a}
+.tabs button[aria-selected=true]{
+  background:#10264a;color:#fff;border:0;
+  box-shadow:0 3px 9px #10264a35;
+}
+.stats{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:13px;margin-bottom:20px;
+}
+.stat{
+  position:relative;overflow:hidden;min-height:105px;
+  padding:18px 17px;background:#fff;border:1px solid #d4deea;
+  border-radius:12px;box-shadow:0 4px 12px rgba(20,42,73,.045);
+}
+.stat:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:#173a68;
+}
+.stat.hi:before{background:#c93636}
+.stat.md:before{background:#bd7108}
+.stat.lo:before{background:#147a55}
+.stat.na:before{background:#64748b}
+.stat b{font-size:34px;color:#10264a}
+.stat.hi b{color:#b52d32}
+.stat.md b{color:#a55e05}
+.stat.lo b{color:#147a55}
+.stat.na b{color:#64748b}
+.stat span{font-size:13px;color:#52637b;font-weight:600}
+#view>.card,#view .two>.card{border-radius:13px}
+#view .tw{overflow-x:auto}
+table{font-size:14px;min-width:680px}
+th{
+  background:#10264a;color:#eaf1fa;font-size:12px;
+  text-transform:uppercase;letter-spacing:.055em;
+  font-weight:700;padding:14px 13px;border:0;
+}
+td{padding:15px 13px;border-bottom:1px solid #e3eaf2;color:#263953}
+tbody tr:nth-child(even),table tr:nth-child(even) td{background:#f7f9fc}
+table tr:hover td{background:#edf4fb}
+td b{color:#142c50}
+td .bar{width:75px;background:#e1e8f0}
+.pill{font-weight:800;letter-spacing:.025em;padding:4px 10px}
+.pill.hi{color:#a9232b;background:#fde9e9;border-color:#e9b2b5}
+.pill.md{color:#925300;background:#fff1d8;border-color:#edcf9a}
+.pill.lo{color:#116545;background:#e1f3eb;border-color:#a8d8c1}
+.pill.na{color:#526176;background:#edf1f5;border-color:#cbd5e1}
+#view .two{grid-template-columns:minmax(290px, .78fr) minmax(0,1.6fr);gap:20px}
+#view .two>.card{padding:23px}
+#view h3{color:#142c50}
+label{color:#31445f;font-weight:700}
+input,select,textarea{
+  background:#f7f9fc;border:1px solid #c8d5e4;
+  border-radius:8px;padding:11px 12px;color:#172b49;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#1c648d;box-shadow:0 0 0 3px rgba(28,100,141,.15);
+}
+#view .btn{
+  background:#102e59;color:#fff!important;
+  border-radius:8px;padding:11px 18px;font-weight:700;
+}
+#view .btn:hover{background:#1b4778}
+.msg{color:#126b4b}
+.rep{padding:15px 0;border-top:1px solid #e1e8f0;line-height:1.65}
+.rep b{color:#183252}
+pre{background:#f1f5fa;border:1px solid #d6e0eb;color:#1c304d}
+#map{height:460px;border:1px solid #bdcada;border-radius:12px}
+.map-scope{padding:5px;background:#e9eff6;border-radius:10px;width:max-content;max-width:100%}
+.map-scope button{
+  background:#fff;border:1px solid #cbd7e5;color:#31445f;
+  border-radius:7px;padding:8px 16px;font-weight:700;
+}
+.map-scope button[aria-pressed=true]{
+  background:#102e59;color:#fff;border-color:#102e59;
+  box-shadow:0 3px 8px #102e5930;
+}
+.lgd{background:#f4f7fb;border:1px solid #dce5ef;border-radius:9px;padding:11px 13px}
+.ml{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.ml button{
+  background:#f7f9fc;border:1px solid #d6e0eb;border-radius:9px;
+  padding:12px 13px;min-height:57px;
+}
+.ml button:hover{background:#edf4fb;border-color:#91a9c4}
+.ml button.sel{
+  background:#e8f1fb;border:1px solid #275b8e;
+  box-shadow:inset 4px 0 #e6a01b;
+}
+.ml button b{color:#183252}
+.ml button b:nth-of-type(2){color:#102e59}
+.map-note{background:#f1f5fa;border-left:3px solid #e6a01b;padding:10px 13px;color:#53647d}
+footer{background:#10264a;color:#c4d2e4;border:0;margin-top:60px;padding:27px 0}
+footer .in{line-height:1.7}
+.splash{background:linear-gradient(135deg,#0b1c38,#173b68 72%,#176e70)}
+.splash .mk{background:#f0a51b}
+.splash .mk::after{border-color:#10264a}
+.splash .ld i{background:#f0a51b}
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view .two{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  header .in{height:64px}
+  .hero{grid-template-columns:1fr;padding-top:38px;padding-bottom:38px}
+  .hero h1{font-size:clamp(36px,9vw,48px)}
+  #app{padding:18px 14px;border-radius:14px}
+  #how h2,#app>h2{font-size:25px}
+  .steps{gap:12px}
+}
+@media(max-width:520px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat{min-height:92px;padding:14px}
+  .stat b{font-size:29px}
+  .tabs button{padding:10px 13px;font-size:14px}
+  .board{padding:21px}
+  #map{height:360px}
+}
+
+
+/* ---------- Added app capabilities: detail panel, alerts, filters and evidence ---------- */
+.alert-card{border-left:5px solid var(--c);margin-bottom:12px}
+.alert-card .bar{margin:12px 0}
+.alert-card .alert-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter-row button,.severity-pick button{
+  border:1px solid var(--ln);background:var(--bg);color:var(--ink);
+  border-radius:8px;padding:8px 14px;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer
+}
+.filter-row button[aria-pressed=true],.severity-pick button[aria-pressed=true]{
+  background:#10264a;color:#fff;border-color:#10264a
+}
+tr[data-open]{cursor:pointer}
+tr[data-open]:hover td{background:#edf3fa}
+.severity-pick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.severity-pick button[data-sev="Low"][aria-pressed=true]{background:#147a55;border-color:#147a55}
+.severity-pick button[data-sev="Medium"][aria-pressed=true]{background:#bd7108;border-color:#bd7108}
+.severity-pick button[data-sev="High"][aria-pressed=true]{background:#c93636;border-color:#c93636}
+.evidence{display:block;max-width:100%;max-height:260px;object-fit:contain;background:var(--bg);border:1px solid var(--ln);border-radius:10px;margin:10px 0}
+.detail-overlay{position:fixed;inset:0;z-index:30;background:rgba(8,20,39,.62);display:none;align-items:center;justify-content:center;padding:20px}
+.detail-overlay.on{display:flex}
+.detail-panel{background:var(--sf);color:var(--ink);width:min(720px,100%);max-height:min(88vh,900px);overflow:auto;border-radius:18px;padding:24px;box-shadow:0 24px 70px #0005}
+.detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.detail-top h3{font-size:23px;color:var(--ink)}
+.detail-close{border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
+.detail-meta{color:var(--mu);font-size:14px;margin:6px 0 14px}
+.detail-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.detail-history{border-top:1px solid var(--ln);padding:13px 0}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.detail-actions .btn{cursor:pointer}
+.photo-hint{font-size:12px;color:var(--mu);margin:-5px 0 12px}
+@media(max-width:600px){
+ .detail-overlay{padding:8px;align-items:flex-end}
+ .detail-panel{border-radius:18px 18px 8px 8px;max-height:92vh;padding:18px}
+}
+
+</style>
+<meta name="application-update" content="APP FEATURES MERGED FROM MOBILE APP">
+</head>
+<body>
+<div class="splash" role="status" aria-label="Loading InfraGuard "><div class="mk"></div><h1>Welcome to InfraGuard </h1><p>Safer bridges and roads, one inspection at a time.</p><div class="ld"><i></i></div></div>
+<header><div class="in"><span class="lg"><i></i>InfraGuard </span><nav><a href="#how">How it works</a> &nbsp; <a href="#app">Dashboard</a></nav><a class="btn" href="#app">Open dashboard</a></div></header>
+<main>
+<section class="in hero">
+ <div><h1>Know which bridge or road needs an inspector first.</h1>
+ <p>Register structures, log damage as it’s found, and get a ranked list with risk scores and clear next steps. Built for inspection teams with limited time.</p>
+ <div class="row"><a class="btn" href="#app">Start inspecting</a><a class="btn o" href="#how">See how it works</a></div></div>
+ <div class="card board" id="board"></div>
+</section>
+<section class="in" id="how"><h2>From field notes to a repair queue</h2>
+ <div class="steps">
+  <div class="card"><b>Step 1</b><h3>Register</h3><p>Add each bridge or road with its location, type and coordinates.</p></div>
+  <div class="card"><b>Step 2</b><h3>Inspect</h3><p>Log damage type, exact location and severity after every visit.</p></div>
+  <div class="card"><b>Step 3</b><h3>Act</h3><p>Follow the ranking, read the recommendation and hand over a report.</p></div>
+ </div></section>
+<section class="in" id="app"><h2>Dashboard</h2>
+ <div class="tabs" role="tablist" id="tabs"></div><div id="view"></div></section>
+</main>
+<footer><div class="in">Open source under the MIT License. Risk scores are a demonstration heuristic based on recorded severity and report count. They are not an engineering assessment. Qualified engineers must confirm every finding.</div></footer>
+
+<div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-panel">
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="infraguard-v1";let S,tab="Overview",msg="",mscope="Area",msel=null,structureFilter="All",sev="Medium";
+const seed=()=>({b:[{id:101,category:"Bridge",name:"Margalla Overpass",location:"Islamabad Highway",type:"Concrete girder",lat:33.69,lon:73.04},{id:102,category:"Bridge",name:"Soan River Bridge",location:"GT Road, Rawalpindi",type:"Steel truss",lat:33.55,lon:73.02},{id:201,category:"Road",name:"Murree Road Section 4",location:"Rawalpindi",type:"Asphalt, 4 lanes",lat:33.6,lon:73.05},{id:202,category:"Road",name:"Airport Link Road",location:"Chaklala",type:"Asphalt",lat:0,lon:0}],
+r:[{id:1,bid:102,date:"2026-09-12",type:"Corrosion",loc:"Pier 2 base",sev:"MEDIUM",ins:"Ayesha Khan",desc:"Surface rust on lower truss joints.",img:"No image"},{id:2,bid:102,date:"2026-11-20",type:"Crack",loc:"Deck, north side",sev:"HIGH",ins:"Ayesha Khan",desc:"Crack widening near expansion joint.",img:"crack1.jpg"},{id:3,bid:201,date:"2026-10-05",type:"Pothole",loc:"Near km 4",sev:"LOW",ins:"Bilal Ahmed",desc:"Small pothole in left lane.",img:"No image"},{id:4,bid:101,date:"2026-08-30",type:"Surface Damage",loc:"Deck surface",sev:"LOW",ins:"Sana Malik",desc:"Minor surface wear.",img:"No image"}]});
+try{const v=localStorage.getItem(KEY);S=v?JSON.parse(v):seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* logic ported from main.cpp */
+const score=s=>({HIGH:3,MEDIUM:2,LOW:1}[String(s).toUpperCase()]||0),reps=id=>S.r.filter(r=>r.bid===id);
+const prio=id=>["NO DATA","LOW","MEDIUM","HIGH"][Math.max(0,...reps(id).map(r=>score(r.sev)))];
+const risk=id=>{const n=reps(id).length;return n?Math.min({LOW:25,MEDIUM:60,HIGH:90}[prio(id)]+(n-1)*5,100):0};
+const rcat=k=>k>=70?"HIGH":k>=40?"MEDIUM":k>0?"LOW":"NO DATA",cls=k=>({HIGH:"hi",MEDIUM:"md",LOW:"lo"}[rcat(k)]||"na");
+const rec=p=>({HIGH:"Urgent professional inspection is recommended.",MEDIUM:"Professional inspection should be scheduled.",LOW:"Continue monitoring and schedule routine inspection."}[p]||"No damage reports available. Arrange a routine inspection.");
+const ranked=()=>[...S.b].sort((a,b)=>risk(b.id)-risk(a.id));
+const pill=k=>`<span class="pill ${cls(k)}">${rcat(k)}</span>`,bar=k=>`<span class="bar ${cls(k)}"><i style="width:${k}%"></i></span>`;
+function cmp(id){const a=reps(id).sort((x,y)=>y.id-x.id);if(a.length<2)return"Needs two reports to compare.";const d=score(a[0].sev)-score(a[1].sev);return d>0?"Severity rose since the previous report.":d<0?"Severity fell since the previous report.":"Severity unchanged since the previous report."}
+function reportText(b){const id=b.id,t=reps(id).length,k=risk(id),L=["INFRAGUARD - INSPECTION REPORT","","ID: "+id,"Name: "+b.name,"Location: "+b.location,"Type: "+b.type,"","Reports: "+t,"Highest severity: "+prio(id),"Risk score: "+k+"/100 ("+rcat(k)+")","Trend: "+cmp(id),"","DAMAGE RECORD"];
+ if(!t)L.push("None recorded.");reps(id).forEach(r=>L.push("","#"+r.id+" "+r.date+" | "+r.type+" at "+r.loc,"Severity "+r.sev+", inspector "+r.ins,r.desc,"Photo evidence: "+(String(r.img||"").startsWith("data:image/")?"Attached":(r.img&&r.img!=="No image"?r.img:"No image"))));
+ L.push("","RECOMMENDATION",rec(prio(id)),"","Demonstration heuristic only. Not a certified safety assessment.");return L.join("\n")}
+/* views */
+function board(){$("#board").innerHTML=`<h3>Live priority board</h3><small>Highest risk first</small>`+ranked().slice(0,3).map(b=>`<div class="rk ${cls(risk(b.id))}"><b>${esc(b.name)}</b><span>${risk(b.id)}/100</span>${bar(risk(b.id))}</div>`).join("")}
+const opt=()=>S.b.map(b=>`<option value="${b.id}">#${b.id} ${esc(b.name)}</option>`).join("");
+const V={
+Overview(){const c=S.b.map(b=>prio(b.id)),n=x=>c.filter(y=>y===x).length;
+ return `<div class="stats">${[["Structures",S.b.length],["Reports",S.r.length],["High",n("HIGH"),"hi"],["Medium",n("MEDIUM"),"md"],["Low",n("LOW"),"lo"],["No reports",n("NO DATA"),"na"]].map(s=>`<div class="card stat ${s[2]||""}"><b>${s[1]}</b><span>${s[0]}</span></div>`).join("")}</div>
+ <div class="card tw"><table><tr><th>Rank</th><th>Structure</th><th>Risk</th><th>Alert</th><th>Recommended action</th></tr>${ranked().map((b,i)=>`<tr><td>${i+1}</td><td><b>${esc(b.name)}</b><br><span style="color:var(--mu)">${esc(b.category)} #${b.id} · ${esc(b.location)}</span></td><td>${bar(risk(b.id))}${risk(b.id)}</td><td>${pill(risk(b.id))}</td><td>${rec(prio(b.id))}<br><span style="color:var(--mu)">${cmp(b.id)}</span></td></tr>`).join("")||`<tr><td colspan=5 class="empty">No structures yet.</td></tr>`}</table></div>`},
+Structures(){const visible=S.b.filter(b=>structureFilter==="All"||b.category===structureFilter);
+ return `<div class="filter-row" aria-label="Filter structures">
+  ${["All","Bridge","Road"].map(f=>`<button type="button" data-structure-filter="${f}" aria-pressed="${structureFilter===f}">${f}</button>`).join("")}
+ </div>
+ <div class="two"><form class="card" id="f2"><h3 style="margin-bottom:14px">Register structure</h3>
+ <div class="g2"><label>Type<select name="c"><option>Bridge</option><option>Road</option></select></label><label>ID<input name="id" type="number" min="1" required></label></div>
+ <label>Name<input name="n" required></label><label>Location / Area<input name="l" required></label>
+ <div class="g2"><label>Country<input name="country" placeholder="e.g. Pakistan" required></label><label>Province<input name="province" placeholder="e.g. Punjab" required></label></div>
+ <label>Type or description<input name="t"></label>
+ <div class="g2"><label>Latitude<input name="la" type="number" step="any" value="0"></label><label>Longitude<input name="lo" type="number" step="any" value="0"></label></div>
+ <button class="btn">Register structure</button><p class="msg" role="status">${msg}</p></form>
+ <div class="card tw"><table><tr><th>ID</th><th>Name</th><th>Category</th><th>Location</th><th>Type</th><th>Reports</th></tr>${visible.map(b=>`<tr data-open="${b.id}" tabindex="0" title="Open structure details"><td>${b.id}</td><td><b>${esc(b.name)}</b></td><td>${esc(b.category)}</td><td>${esc(b.location)}</td><td>${esc(b.type)}</td><td>${reps(b.id).length}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">No structures in this category.</td></tr>`}</table>
+ <p class="photo-hint">Select a structure row to view its risk, recommendations and inspection history.</p></div></div>`},
+
+Inspections(){return `<div class="two"><form class="card" id="f1"><h3 style="margin-bottom:14px">New inspection</h3>
+ <label>Structure<select name="b">${opt()}</select></label><div class="g2"><label>Date<input name="d" type="date" value="${new Date().toISOString().slice(0,10)}" required></label><label>Inspector<input name="i" required value="${esc(localStorage.getItem("ig-ins")||"")}"></label></div>
+ <div class="g2"><label>Damage<select name="t"><option>Crack</option><option>Pothole</option><option>Corrosion</option><option>Surface Damage</option><option>Other</option></select></label><div><label>Severity</label><div class="severity-pick" id="severityPick">${["Low","Medium","High"].map(v=>`<button type="button" data-sev="${v}" aria-pressed="${sev===v}">${v}</button>`).join("")}</div><input type="hidden" name="s" id="severityValue" value="${sev}"></div></div>
+ <label>Exact location<input name="l" required placeholder="e.g. Pier 3, east side"></label><label>Image file name (optional)<input name="m" placeholder="Optional reference name"></label>
+ <label>Photo evidence (optional)<input name="photo" id="photoEvidence" type="file" accept="image/*"></label>
+ <p class="photo-hint">Images are stored in this browser on this device. Maximum 2 MB.</p>
+ <img id="photoPreview" class="evidence" alt="Selected inspection photo preview" hidden>
+ <label>Description<textarea name="x" rows="3" required></textarea></label>
+ <button class="btn">Save inspection</button><p class="msg" role="status">${msg}</p></form>
+ <div class="card"><h3>Inspection history</h3>${[...S.r].reverse().map(r=>{const b=S.b.find(x=>x.id===r.bid);return `<div class="rep"><b>#${r.id} ${esc(b?b.name:"Unknown")}</b> <span class="pill ${{HIGH:"hi",MEDIUM:"md",LOW:"lo"}[r.sev]}">${esc(r.sev)}</span><br>${esc(r.type)} at ${esc(r.loc)}. ${esc(r.desc)}<br><span>${esc(r.date)} · ${esc(r.ins)}</span>${String(r.img||"").startsWith("data:image/")?`<img class="evidence" src="${r.img}" alt="Inspection evidence photo">`:r.img&&r.img!=="No image"?`<br><span>Image reference: ${esc(r.img)}</span>`:""}</div>`}).join("")||`<p class="empty">No inspections yet.</p>`}</div></div>`},
+
+Alerts(){const a=ranked().filter(b=>risk(b.id)>=40);
+ return a.length?a.map(b=>`<div class="card alert-card ${cls(risk(b.id))}"><div class="alert-head"><h3>${esc(b.name)}</h3>${pill(risk(b.id))}</div><p style="color:var(--mu);margin:5px 0">${esc(b.category)} #${b.id} · ${esc(b.location)}</p><div class="bar"><i style="width:${risk(b.id)}%"></i></div><b>${risk(b.id)}/100 risk score</b><p>${rec(prio(b.id))}</p><p style="color:var(--mu);font-size:13px">${reps(b.id).length} inspection report(s) · ${cmp(b.id)}</p><button class="btn s" type="button" data-open="${b.id}">View details</button></div>`).join(""):`<p class="empty">No alerts. Every structure is below medium risk.</p>`},
+ Report(){return `<div class="card"><label style="max-width:360px">Structure<select id="rs">${opt()}</select></label><pre id="rp"></pre><div class="row"><button class="btn" id="cp">Copy report</button><button class="btn o" id="csv">Export CSV</button><button class="btn o" id="backup">Download data backup</button></div></div>`},
+Map(){return `<div class="card">
+ <div class="mh"><h3>Infrastructure map</h3><span id="mstat" role="status">Loading map…</span></div>
+ <div class="map-scope" id="msc" aria-label="Map zoom level">
+  ${["Global","Province","Area"].map(s=>`<button type="button" data-sc="${s}" aria-pressed="${mscope===s}">${s}</button>`).join("")}
+ </div>
+ <div id="mapbox"><div id="map"></div></div>
+ <div class="lgd"><span><i style="background:#d92d20"></i>High</span><span><i style="background:#e08a00"></i>Medium</span><span><i style="background:#1a8f5a"></i>Low</span><span><i style="background:#6b7686"></i>No reports</span><span>Number = priority rank</span></div>
+ <div class="ml" id="mlist"></div>
+ <p class="map-note">Select Global, Province or Area to change the map zoom. Select a structure to center the map on it. At Area level, its information popup is displayed.</p>
+ </div>`}};
+function draw(){$("#tabs").innerHTML=Object.keys(V).map(t=>`<button role="tab" aria-selected="${t===tab}" data-t="${t}">${t}</button>`).join("");$("#view").innerHTML=V[tab]();board();if(tab==="Map")mapStart();
+ if(tab==="Report"&&S.b.length){const f=()=>$("#rp").textContent=reportText(S.b.find(b=>b.id==$("#rs").value));$("#rs").onchange=f;f();
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText($("#rp").textContent);$("#cp").textContent="Copied"}catch(e){const r=document.createRange();r.selectNodeContents($("#rp"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("#cp").textContent="Selected"}setTimeout(()=>$("#cp").textContent="Copy report",1800)};
+  const downloadFile=(name,content,type)=>{const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+  const csv=$("#csv");if(csv)csv.onclick=()=>{const rows=[["Structure ID","Structure","Category","Location","Risk score","Risk level","Report ID","Date","Damage type","Severity","Inspection location","Inspector","Notes","Photo evidence"]];
+   S.b.forEach(b=>{const rr=reps(b.id);if(!rr.length)rows.push([b.id,b.name,b.category,b.location,risk(b.id),rcat(risk(b.id)),"","","","","","","",""]);else rr.forEach(r=>rows.push([b.id,b.name,b.category,b.location,risk(b.id),rcat(risk(b.id)),r.id,r.date,r.type,r.sev,r.loc,r.ins,r.desc,String(r.img||"").startsWith("data:image/")?"Yes":(r.img||"No")]))});
+   downloadFile("infraguard-inspections.csv",rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8")};
+  const backup=$("#backup");if(backup)backup.onclick=()=>downloadFile("infraguard-backup.json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),data:S},null,2),"application/json")}
+ const f1=$("#f1"),f2=$("#f2");
+ if(f1){
+  const photoInput=$("#photoEvidence"),preview=$("#photoPreview");
+  if(photoInput)photoInput.onchange=()=>{const file=photoInput.files[0];if(!file){preview.hidden=true;return}
+   if(!file.type.startsWith("image/")||file.size>2*1024*1024){photoInput.value="";preview.hidden=true;msg="Choose an image smaller than 2 MB.";draw();return}
+   const reader=new FileReader();reader.onload=()=>{preview.src=reader.result;preview.hidden=false};reader.readAsDataURL(file)};
+  f1.onsubmit=async e=>{e.preventDefault();const f=new FormData(f1),bid=+f.get("b");if(!bid){msg="Register a structure first.";return draw()}
+   let photo="";const file=f.get("photo");if(file&&file.size){if(!file.type.startsWith("image/")||file.size>2*1024*1024){msg="Choose an image smaller than 2 MB.";return draw()}
+    photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
+   const inspector=f.get("i").trim();S.r.push({id:Math.max(0,...S.r.map(r=>r.id))+1,bid,date:f.get("d"),type:f.get("t"),loc:f.get("l").trim(),sev:f.get("s").toUpperCase(),ins:inspector,desc:f.get("x").trim(),img:photo||f.get("m").trim()||"No image"});save();
+   try{localStorage.setItem("ig-ins",inspector)}catch(x){}msg="Inspection saved. Risk scores are updated.";draw()};
+ }
+ if(f2)f2.onsubmit=e=>{e.preventDefault();const f=new FormData(f2),id=+f.get("id"),la=+f.get("la"),lo=+f.get("lo"),country=f.get("country").trim(),province=f.get("province").trim(),area=f.get("l").trim();
+  if(!Number.isInteger(id)||id<=0)msg="Enter a positive whole number for the ID.";else if(S.b.some(b=>b.id===id))msg="That ID is already used. Pick a new one.";else if(S.b.length>=50)msg="Storage is full (50 structures).";else if(la<-90||la>90||lo<-180||lo>180)msg="Latitude must be −90 to 90 and longitude −180 to 180.";
+  else{S.b.push({id,category:f.get("c"),name:f.get("n").trim(),location:[area,province,country].filter(Boolean).join(", "),area,province,country,type:f.get("t").trim()||"Not recorded",lat:la,lon:lo});save();msg="Structure registered. Add its first inspection next.";tab="Inspections"}draw()};}
+/* ---------- map: enhanced with Global / Province / Area navigation ---------- */
+const GK="infraguard-gmaps-key",MCOL={HIGH:"#d92d20",MEDIUM:"#e08a00",LOW:"#1a8f5a","NO DATA":"#6b7686"},ZM={Global:3,Province:8,Area:15};
+let MAPS=null,gmP=null,mtok=0;
+const hasPos=b=>b&&Number.isFinite(Number(b.lat))&&Number.isFinite(Number(b.lon))&&!(Number(b.lat)===0&&Number(b.lon)===0);
+const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=ok;s.onerror=()=>no(new Error("load failed"));document.head.append(s)});
+function gLoad(key){if(window.google&&google.maps&&google.maps.importLibrary)return Promise.resolve();
+ return gmP||(gmP=new Promise((ok,no)=>{window.__gmReady=ok;loadJS("https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)+"&v=weekly&loading=async&callback=__gmReady").catch(e=>{gmP=null;no(e)})}))}
+const popup=b=>{const k=risk(b.id);return `<div style="color:#0f1b2d;font:14px/1.45 system-ui,sans-serif;max-width:230px"><b style="font-size:15px">${esc(b.name)}</b><br>${esc(b.category)} #${b.id} · ${esc(b.location)}<br><b style="color:${MCOL[rcat(k)]}">${rcat(k)} · ${k}/100</b> (${reps(b.id).length} reports)<br>${rec(prio(b.id))}</div>`};
+const mapStatus=()=>{const b=S.b.find(x=>x.id===msel);return ({Global:"Global view",Province:"Province view",Area:"Area view"}[mscope]||"Map view")+(b?" · "+b.name:"")};
+function mList(){
+ const l=$("#mlist");if(!l)return;
+ l.innerHTML=ranked().map((b,i)=>{const k=risk(b.id);return `<button type="button" class="${b.id===msel?"sel":""}" data-f="${b.id}" aria-pressed="${b.id===msel}">
+  <span class="pn" style="background:${MCOL[rcat(k)]}">${i+1}</span>
+  <b>${esc(b.name)}</b><b>${k}</b>
+  <small>${hasPos(b)?esc(b.location):"No coordinates yet · location fallback"}</small>
+ </button>`}).join("")||'<p class="empty">No structures registered yet.</p>';
+}
+function setMapStatus(extra){
+ const el=$("#mstat");if(el)el.textContent=(extra?extra+" · ":"")+mapStatus();
+}
+async function gDraw(pts,st){
+ const {Map,InfoWindow}=await google.maps.importLibrary("maps"),{AdvancedMarkerElement:A,PinElement:P}=await google.maps.importLibrary("marker");
+ const selected=S.b.find(b=>b.id===msel),center=selected&&hasPos(selected)?{lat:+selected.lat,lng:+selected.lon}:{lat:33.62,lng:73.04};
+ const map=new Map($("#map"),{center,zoom:ZM[mscope],mapId:"DEMO_MAP_ID",streetViewControl:false,fullscreenControl:false});
+ const w=new InfoWindow(),mk={};
+ pts.forEach(({b,i})=>{
+  const p=new P({background:MCOL[rcat(risk(b.id))],borderColor:"#ffffff",glyphColor:"#ffffff",glyph:String(i)});
+  const pos={lat:+b.lat,lng:+b.lon},m=new A({map,position:pos,title:b.name,content:p.element});
+  mk[b.id]={pos,m,b};
+  m.addListener("click",()=>{msel=b.id;mList();map.setCenter(pos);map.setZoom(ZM[mscope]);w.close();if(mscope==="Area"){w.setContent(popup(b));w.open({map,anchor:m})}st();});
+ });
+ MAPS={go(){
+  const x=mk[msel];w.close();
+  if(x){map.setCenter(x.pos);map.setZoom(ZM[mscope]);if(mscope==="Area"){w.setContent(popup(x.b));w.open({map,anchor:x.m})}}
+  else {const b=S.b.find(y=>y.id===msel);if(b&&!hasPos(b))st("No coordinates for selected structure");}
+  st();
+ }};
+ MAPS.go();
+}
+const eURL=(b,z)=>"https://www.google.com/maps?q="+encodeURIComponent(hasPos(b)?b.lat+","+b.lon:b.location)+"&z="+z+"&output=embed";
+function eDraw(note,st){
+ MAPS={go(){
+  const b=S.b.find(y=>y.id===msel);if(!b)return;
+  const box=$("#mapbox");
+  box.innerHTML='<iframe id="map" title="Google map" loading="lazy" src="'+eURL(b,ZM[mscope])+'" style="display:block;width:100%"></iframe>';
+  st((note?note+" · ":"")+"Basic Google map");
+ }};
+ MAPS.go();
+}
+async function mapStart(note){
+ const my=++mtok,box=$("#mapbox");if(!box)return;
+ box.innerHTML='<div id="map"></div>';MAPS=null;
+ const key=lsGet(GK),st=t=>{if(my===mtok&&$("#mstat"))$("#mstat").textContent=t||mapStatus()};
+ const rk=ranked(),pts=rk.map((b,i)=>({b,i:i+1})).filter(x=>hasPos(x.b));
+ if(!rk.length){$("#map").innerHTML='<p class="empty">No structures yet. Register one first.</p>';mList();st("");return}
+ if(!S.b.some(b=>b.id===msel))msel=(pts[0]?pts[0].b:rk[0]).id;
+ mList();st("Loading map…");
+ if(key&&!note){
+  try{await gLoad(key);if(my!==mtok)return;await gDraw(pts,st);return}
+  catch(e){note="Google Maps could not load; using the basic map"}
+ }
+ eDraw(note,st);
+}
+
+function closeDetail(){$("#detailOverlay").classList.remove("on")}
+function openDetail(id){
+ const b=S.b.find(x=>x.id===id);if(!b)return;
+ const k=risk(id),history=[...reps(id)].sort((x,y)=>y.id-x.id);
+ $("#detailBody").innerHTML=`<div class="detail-top"><div><h3 id="detailTitle">${esc(b.name)}</h3><div class="detail-meta">${esc(b.category)} #${b.id} · ${esc(b.location)} · ${esc(b.type)}${b.country||b.province||b.area?`<br>${esc([b.area,b.province,b.country].filter(Boolean).join(", "))}`:""}</div></div><button type="button" class="detail-close" data-detail-close>Close</button></div>
+ <div class="detail-score"><span class="pill ${cls(k)}">${rcat(k)} · ${k}/100</span><b>${history.length} inspection report(s)</b></div>
+ <div class="bar"><i style="width:${k}%;background:var(--c)"></i></div>
+ <p><b>Recommendation:</b> ${rec(prio(id))}</p><p style="color:var(--mu)">${cmp(id)}</p>
+ <h3 style="font-size:17px;margin:18px 0 6px">Inspection history</h3>
+ ${history.map(r=>`<div class="detail-history"><b>${esc(r.type)}</b> · <span class="pill ${{HIGH:"hi",MEDIUM:"md",LOW:"lo"}[r.sev]||"na"}">${esc(r.sev)}</span><br>${esc(r.loc)}. ${esc(r.desc)}<br><span class="detail-meta">${esc(r.date)} · ${esc(r.ins)}</span>${String(r.img||"").startsWith("data:image/")?`<img class="evidence" src="${r.img}" alt="Inspection evidence photo">`:r.img&&r.img!=="No image"?`<p class="detail-meta">Image reference: ${esc(r.img)}</p>`:""}</div>`).join("")||`<p class="empty">No reports yet.</p>`}
+ <div class="detail-actions"><button class="btn" type="button" data-add-inspection="${id}">Add inspection</button><button class="btn o" type="button" data-detail-close>Close</button></div>`;
+ $("#detailOverlay").classList.add("on");
+}
+
+window.gm_authFailure=()=>{gmP=null;mapStart("Google rejected the key; check Maps JavaScript API, billing and website restrictions")};
+document.addEventListener("click",e=>{
+ const scope=e.target.closest("#msc [data-sc]");
+ if(scope){
+  mscope=scope.dataset.sc;
+  document.querySelectorAll("#msc [data-sc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sc===mscope));
+  if(MAPS)MAPS.go();else setMapStatus();
+  return;
+ }
+ const selected=e.target.closest("#mlist [data-f]");
+ if(selected){
+  msel=+selected.dataset.f;mList();
+  if(MAPS)MAPS.go();
+  return;
+ }
+});
+document.addEventListener("click",e=>{
+ const filter=e.target.closest("[data-structure-filter]");
+ if(filter){structureFilter=filter.dataset.structureFilter;draw();return}
+ const severity=e.target.closest("[data-sev]");
+ if(severity){sev=severity.dataset.sev;document.querySelectorAll("#severityPick [data-sev]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sev===sev));const hidden=$("#severityValue");if(hidden)hidden.value=sev;return}
+ const detail=e.target.closest("[data-open]");
+ if(detail){openDetail(+detail.dataset.open);return}
+ if(e.target.closest("[data-detail-close]")||e.target.id==="detailOverlay"){closeDetail();return}
+ const add=e.target.closest("[data-add-inspection]");
+ if(add){const id=+add.dataset.addInspection;closeDetail();tab="Inspections";draw();const select=$("#f1 select[name=b]");if(select)select.value=String(id);return}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("#detailOverlay").classList.contains("on"))closeDetail();
+ if((e.key==="Enter"||e.key===" ")&&e.target.matches("tr[data-open]")){e.preventDefault();openDetail(+e.target.dataset.open)}
+});
+$("#tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;msg="";draw()}};
+draw();
+(()=>{const s=document.querySelector(".splash");setTimeout(()=>{s.classList.add("out");setTimeout(()=>s.remove(),600)},2800)})();
+</script>
+</body>
+</html>

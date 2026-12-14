@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InfraGuard app</title>
+<meta name="claude:search" content="InfraGuard mobile app interface for field inspectors. Bottom tab bar with Home, Structures, Inspect and Alerts screens. Shows a risk summary, ranked bridges and roads, a quick damage report form and alerts. Navy and amber look, similar to a field-service app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--out:#dfe4ec;--bg:#f4f6f9;--sf:#fff;--ink:#0f1b2d;--mu:#5b6778;--ln:#dde2ea;--br:#0f1b2d;--brt:#fff;--am:#f2a900;--hi:#d92d20;--md:#c77700;--lo:#1a8f5a;--na:#6b7686;
+box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--out:#05090f;--bg:#0b1320;--sf:#131f33;--ink:#eaf0f8;--mu:#9aa8bc;--ln:#243249;--br:#f2a900;--brt:#0f1b2d;--hi:#ff6b5e;--md:#f2a900;--lo:#3ccf91;--na:#9aa8bc}}
+:root[data-theme="dark"]{--out:#05090f;--bg:#0b1320;--sf:#131f33;--ink:#eaf0f8;--mu:#9aa8bc;--ln:#243249;--br:#f2a900;--brt:#0f1b2d;--hi:#ff6b5e;--md:#f2a900;--lo:#3ccf91;--na:#9aa8bc}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--out);color:var(--ink);font:400 15px/1.5 "IBM Plex Sans",system-ui,sans-serif;display:grid;place-items:center}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.phone{width:100%;max-width:410px;height:100%;max-height:860px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media (min-width:600px){.phone{height:min(860px,94vh);border-radius:38px;border:9px solid #111;box-shadow:0 24px 60px #0005}}
+.top{background:var(--br);color:var(--brt);padding:calc(14px + env(safe-area-inset-top,0px)) 20px 18px}
+.top small{opacity:.75;font-size:13px}.top h1{font-size:22px;font-weight:800}
+.scr{flex:1;overflow-y:auto;padding:16px 16px 20px}
+.nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{background:none;border:0;color:var(--mu);font:500 11px "IBM Plex Sans",sans-serif;padding:6px 0;display:grid;justify-items:center;gap:2px;cursor:pointer}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{color:var(--ink);font-weight:700}.nav button[aria-current=page] svg{stroke:var(--am)}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.hi{--c:var(--hi)}.md{--c:var(--md)}.lo{--c:var(--lo)}.na{--c:var(--na)}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{width:96px;height:96px;flex:none}.ring b{font:800 30px Archivo,sans-serif;display:block;line-height:1}
+.ring p{margin:4px 0 0;color:var(--mu);font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kp div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px;text-align:center}
+.kp b{font:800 22px Archivo,sans-serif;color:var(--c,var(--ink));display:block}.kp span{font-size:12px;color:var(--mu)}
+h2{font-size:17px;margin:18px 0 10px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 14px;margin-bottom:8px;color:inherit;font:inherit;cursor:pointer}
+.it span{color:var(--mu);font-size:13px}.it em{font:800 18px Archivo,sans-serif;font-style:normal;color:var(--c);grid-row:1/3;grid-column:2;align-self:center}
+.bar{height:7px;border-radius:5px;background:var(--ln);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--c);border-radius:5px}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c)}
+.seg{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.seg button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:99px;padding:7px 14px;font:500 14px "IBM Plex Sans",sans-serif;white-space:nowrap;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--brt);border-color:var(--br)}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input,select,textarea{width:100%;margin-top:5px;border:1px solid var(--ln);border-radius:10px;padding:11px 12px;background:var(--sf);color:var(--ink);font:400 16px "IBM Plex Sans",sans-serif}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:5px 0 14px}
+.sv button{border:2px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:12px;padding:12px 0;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.sv button[aria-pressed=true]{border-color:var(--c);color:var(--c)}
+.go{width:100%;background:var(--br);color:var(--brt);border:0;border-radius:12px;padding:14px;font:700 16px "IBM Plex Sans",sans-serif;cursor:pointer}
+.go.o{background:transparent;color:var(--ink);border:1px solid var(--ln);margin-top:8px}
+.msg{text-align:center;font-weight:600;font-size:14px;margin:10px 0 0;min-height:20px}
+.sheet{position:absolute;inset:0;background:#0008;display:none;align-items:flex-end;z-index:9}.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-height:86%;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.rep{border-top:1px solid var(--ln);padding:10px 0;font-size:14px}.rep span{color:var(--mu)}
+.empty{color:var(--mu);text-align:center;padding:24px 0}
+#rp{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mcard{padding:12px}.mst{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mu);min-height:20px}
+#map{display:block;width:100%;height:270px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--bg)}
+.pn{display:inline-grid;place-items:center;vertical-align:middle;margin-right:8px;width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px Archivo,sans-serif}
+.lgd{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin:10px 2px 0}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.it.sel{border-color:var(--am);box-shadow:0 0 0 1px var(--am)}
+.splash{position:absolute;inset:0;z-index:100;background:#0f1b2d;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
+.splash.out{opacity:0;visibility:hidden}
+.splash .mk{width:72px;height:72px;border-radius:20px;background:#f2a900;display:grid;place-items:center}
+.splash .mk::after{content:"";width:38px;height:19px;border:7px solid #0f1b2d;border-bottom:0;border-radius:24px 24px 0 0}
+.splash h1{font:800 30px Archivo,sans-serif;margin:0;color:#fff}
+.splash p{margin:0;color:#b9c4d6;max-width:260px;font-size:15px}
+.splash .ld{width:150px;height:4px;border-radius:4px;background:#ffffff26;overflow:hidden;margin-top:10px}
+.splash .ld i{display:block;height:100%;width:0;background:#f2a900;animation:ld 2.8s linear forwards}
+@keyframes ld{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.splash .ld i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div class="phone">
+ <div class="splash" role="status" aria-label="Loading InfraGuard"><div class="mk"></div><h1>Welcome to InfraGuard</h1><p>Safer bridges and roads, one inspection at a time.</p><div class="ld"><i></i></div></div>
+ <div class="top"><small id="sub">Field inspection</small><h1 id="ttl">Home</h1></div>
+ <div class="scr" id="scr"></div>
+ <nav class="nav" id="nav" aria-label="Main"></nav>
+ <div class="sheet" id="sh"><div id="shb"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="infraguard-v1";let S,tab="Home",flt="All",sev="Medium",msg="";
+let MAPS=null,gmP=null,mtok=0,mscope="Area",msel=null;
+const seed=()=>({b:[{id:101,category:"Bridge",name:"Margalla Overpass",location:"Islamabad Highway",type:"Concrete girder",lat:33.69,lon:73.04},{id:102,category:"Bridge",name:"Soan River Bridge",location:"GT Road, Rawalpindi",type:"Steel truss",lat:33.55,lon:73.02},{id:201,category:"Road",name:"Murree Road Section 4",location:"Rawalpindi",type:"Asphalt, 4 lanes",lat:33.6,lon:73.05},{id:202,category:"Road",name:"Airport Link Road",location:"Chaklala",type:"Asphalt",lat:0,lon:0}],
+r:[{id:1,bid:102,date:"2026-09-12",type:"Corrosion",loc:"Pier 2 base",sev:"MEDIUM",ins:"Ayesha Khan",desc:"Surface rust on lower truss joints.",img:"No image"},{id:2,bid:102,date:"2026-11-20",type:"Crack",loc:"Deck, north side",sev:"HIGH",ins:"Ayesha Khan",desc:"Crack widening near expansion joint.",img:"crack1.jpg"},{id:3,bid:201,date:"2026-10-05",type:"Pothole",loc:"Near km 4",sev:"LOW",ins:"Bilal Ahmed",desc:"Small pothole in left lane.",img:"No image"},{id:4,bid:101,date:"2026-08-30",type:"Surface Damage",loc:"Deck surface",sev:"LOW",ins:"Sana Malik",desc:"Minor surface wear.",img:"No image"}]});
+try{const v=localStorage.getItem(KEY);S=v?JSON.parse(v):seed()}catch(e){S=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* logic ported from main.cpp */
+const score=s=>({HIGH:3,MEDIUM:2,LOW:1}[String(s).toUpperCase()]||0),reps=id=>S.r.filter(r=>r.bid===id);
+const prio=id=>["NO DATA","LOW","MEDIUM","HIGH"][Math.max(0,...reps(id).map(r=>score(r.sev)))];
+const risk=id=>{const n=reps(id).length;return n?Math.min({LOW:25,MEDIUM:60,HIGH:90}[prio(id)]+(n-1)*5,100):0};
+const rcat=k=>k>=70?"HIGH":k>=40?"MEDIUM":k>0?"LOW":"NO DATA",cls=k=>({HIGH:"hi",MEDIUM:"md",LOW:"lo"}[rcat(k)]||"na");
+const rec=p=>({HIGH:"Urgent professional inspection is recommended.",MEDIUM:"Professional inspection should be scheduled.",LOW:"Continue monitoring and schedule routine inspection."}[p]||"No damage reports available. Arrange a routine inspection.");
+const ranked=()=>[...S.b].sort((a,b)=>risk(b.id)-risk(a.id));
+function cmp(id){const a=reps(id).sort((x,y)=>y.id-x.id);if(a.length<2)return"Needs two reports to compare.";const d=score(a[0].sev)-score(a[1].sev);return d>0?"Severity rose since the last report.":d<0?"Severity fell since the last report.":"Severity unchanged since the last report."}
+function reportText(b){const id=b.id,t=reps(id).length,k=risk(id),L=["INFRAGUARD - INSPECTION REPORT","","ID: "+id,"Name: "+b.name,"Location: "+b.location,"Type: "+b.type,"","Reports: "+t,"Highest severity: "+prio(id),"Risk score: "+k+"/100 ("+rcat(k)+")","Trend: "+cmp(id).replace("last report","previous report"),"","DAMAGE RECORD"];
+ if(!t)L.push("None recorded.");reps(id).forEach(r=>L.push("","#"+r.id+" "+r.date+" | "+r.type+" at "+r.loc,"Severity "+r.sev+", inspector "+r.ins,r.desc));
+ L.push("","RECOMMENDATION",rec(prio(id)),"","Demonstration heuristic only. Not a certified safety assessment.");return L.join("\n")}
+const item=b=>{const k=risk(b.id);return `<button class="it ${cls(k)}" data-b="${b.id}"><b>${esc(b.name)}</b><em>${k}</em><span>${esc(b.category)} · ${esc(b.location)}</span></button>`};
+const ico={Home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',Structures:'<path d="M3 17h18M5 17V9a7 7 0 0 1 14 0v8M12 9v8"/>',Map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>',Inspect:'<path d="M12 5v14M5 12h14"/>',Alerts:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',Report:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'};
+const T={
+Home(){const rk=ranked(),hi=rk.filter(b=>rcat(risk(b.id))==="HIGH").length,all=rk.length,avg=all?Math.round(rk.reduce((s,b)=>s+risk(b.id),0)/all):0,c=cls(avg),n=x=>rk.filter(b=>prio(b.id)===x).length;
+ return `<div class="card ring ${c}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--ln)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--c)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${avg} 100" transform="rotate(-90 18 18)"/></svg><div><b>${avg}/100</b><p>Average risk across ${all} structures. ${hi} need urgent attention.</p></div></div>
+ <div class="kp"><div class="hi"><b>${n("HIGH")}</b><span>High</span></div><div class="md"><b>${n("MEDIUM")}</b><span>Medium</span></div><div class="lo"><b>${n("LOW")}</b><span>Low</span></div></div>
+ <h2>Inspect these first</h2>${rk.slice(0,3).map(item).join("")||`<p class="empty">No structures yet.</p>`}`},
+Structures(){const rk=ranked().filter(b=>flt==="All"||b.category===flt);
+ return `<div class="seg">${["All","Bridge","Road"].map(f=>`<button data-f="${f}" aria-pressed="${flt===f}">${f}</button>`).join("")}<button data-reg="1">+ Register</button></div>${rk.map(item).join("")||`<p class="empty">Nothing here yet.</p>`}`},
+Map(){return `<div class="seg" id="msc">${["Global","Province","Area"].map(f=>`<button data-sc="${f}" aria-pressed="${mscope===f}">${f}</button>`).join("")}</div>
+ <div class="card mcard"><p class="mst" id="mstat" role="status"></p><div id="mapbox"><div id="map"></div></div>
+ <div class="lgd"><span><i style="background:#d92d20"></i>High</span><span><i style="background:#e08a00"></i>Medium</span><span><i style="background:#1a8f5a"></i>Low</span><span><i style="background:#6b7686"></i>No reports</span></div></div>
+ <h2>Structures</h2><div id="mlist"></div><p style="color:var(--mu);font-size:13px;margin:6px 0 0">Number = priority rank. Tap a structure to move the map to it.</p>`},
+Inspect(){return `<form id="fm"><label>Structure<select name="b">${S.b.map(b=>`<option value="${b.id}">#${b.id} ${esc(b.name)}</option>`).join("")}</select></label>
+ <label>Damage type<select name="t"><option>Crack</option><option>Pothole</option><option>Corrosion</option><option>Surface Damage</option><option>Other</option></select></label>
+ <label>Severity</label><div class="sv" id="sv">${["Low","Medium","High"].map(v=>`<button type="button" data-s="${v}" class="${{Low:"lo",Medium:"md",High:"hi"}[v]}" aria-pressed="${sev===v}">${v}</button>`).join("")}</div>
+ <label>Exact location<input name="l" required placeholder="e.g. Pier 3, east side"></label>
+ <label>Inspector<input name="i" required value="${esc(localStorage.getItem?.("ig-ins")||"")}"></label>
+ <label>Date<input name="d" type="date" value="${new Date().toISOString().slice(0,10)}" required></label>
+ <label>Notes<textarea name="x" rows="3" required></textarea></label>
+ <button class="go">Save inspection</button><p class="msg" role="status">${msg}</p></form>`},
+Alerts(){const a=ranked().filter(b=>risk(b.id)>=40);return a.length?a.map(b=>`<div class="card ${cls(risk(b.id))}"><b>${esc(b.name)}</b> <span class="pill">${rcat(risk(b.id))}</span><div class="bar"><i style="width:${risk(b.id)}%"></i></div>${rec(prio(b.id))}</div>`).join(""):`<p class="empty">No alerts. Every structure is below medium risk.</p>`},
+Report(){return S.b.length?`<label>Structure<select id="rs">${S.b.map(b=>`<option value="${b.id}">#${b.id} ${esc(b.name)}</option>`).join("")}</select></label>
+ <div class="card"><pre id="rp"></pre></div><button class="go" id="cp">Copy report</button>`:`<p class="empty">No structures yet. Register one first.</p>`}};
+const sub={Home:"Field inspection",Structures:"Bridges and roads",Map:"Where structures are",Inspect:"New damage report",Alerts:"Needs action",Report:"Inspection report"};
+function draw(){$("#ttl").textContent=tab;$("#sub").textContent=sub[tab];$("#scr").innerHTML=T[tab]();$("#scr").scrollTop=0;if(tab==="Map")mapStart();
+ $("#nav").innerHTML=Object.keys(T).map(t=>`<button data-t="${t}" ${t===tab?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ico[t]}</svg>${t}</button>`).join("");
+ const rs=$("#rs");if(rs){const show=()=>$("#rp").textContent=reportText(S.b.find(b=>b.id==rs.value));rs.onchange=show;show();
+  $("#cp").onclick=async e=>{const c=e.currentTarget;try{await navigator.clipboard.writeText($("#rp").textContent);c.textContent="Copied"}catch(x){const r=document.createRange();r.selectNodeContents($("#rp"));const s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent="Selected"}setTimeout(()=>c.textContent="Copy report",1800)}}
+ const f=$("#fm");if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),bid=+d.get("b");if(!bid){msg="Register a structure first.";return draw()}
+  S.r.push({id:Math.max(0,...S.r.map(r=>r.id))+1,bid,date:d.get("d"),type:d.get("t"),loc:d.get("l").trim(),sev:sev.toUpperCase(),ins:d.get("i").trim(),desc:d.get("x").trim(),img:"No image"});save();
+  try{localStorage.setItem("ig-ins",d.get("i").trim())}catch(x){}msg="Saved. Risk scores are updated.";const b=bid;draw();setTimeout(()=>{tab="Structures";draw();open(b)},700)}}
+function open(id){const b=S.b.find(x=>x.id===id),k=risk(id);$("#shb").innerHTML=`<div class="${cls(k)}"><h3 style="font-size:20px">${esc(b.name)}</h3><span style="color:var(--mu)">${esc(b.category)} #${b.id} · ${esc(b.location)} · ${esc(b.type)}</span>
+ <div class="bar"><i style="width:${k}%"></i></div><span class="pill">${rcat(k)} · ${k}/100</span>
+ <p><b>Recommendation.</b> ${rec(prio(id))}</p><p style="color:var(--mu)">${cmp(id)}</p>
+ ${reps(id).sort((x,y)=>y.id-x.id).map(r=>`<div class="rep"><b>${esc(r.type)}</b> · ${esc(r.sev)}<br>${esc(r.loc)}. ${esc(r.desc)}<br><span>${esc(r.date)} · ${esc(r.ins)}</span></div>`).join("")||`<p class="empty">No reports yet.</p>`}
+ <button class="go" data-ins="${id}">Add inspection</button><button class="go o" data-x="1">Close</button></div>`;$("#sh").classList.add("on")}
+function reg(){$("#shb").innerHTML=`<form id="rf"><h3 style="font-size:20px;margin-bottom:12px">Register structure</h3>
+ <label>Type<select name="c"><option>Bridge</option><option>Road</option></select></label><label>ID<input name="id" type="number" min="1" required></label><label>Name<input name="n" required></label><label>Global location (country)<input name="g" required placeholder="e.g. Pakistan"></label><label>Province<input name="p" required placeholder="e.g. Punjab"></label><label>Area location<input name="l" required placeholder="e.g. Saddar, Rawalpindi"></label>
+ <label>Latitude<input name="la" type="number" step="any" value="0"></label><label>Longitude<input name="lo" type="number" step="any" value="0"></label>
+ <button class="go">Register</button><p class="msg" role="status" id="rm"></p><button type="button" class="go o" data-x="1">Cancel</button></form>`;$("#sh").classList.add("on");
+ $("#rf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),id=+f.get("id"),la=+f.get("la"),lo=+f.get("lo"),m=$("#rm");
+  if(!Number.isInteger(id)||id<=0)return m.textContent="Enter a positive whole number for the ID.";if(S.b.some(b=>b.id===id))return m.textContent="That ID is already used. Pick a new one.";
+  if(S.b.length>=50)return m.textContent="Storage is full (50 structures).";if(la<-90||la>90||lo<-180||lo>180)return m.textContent="Latitude must be −90 to 90 and longitude −180 to 180.";
+  S.b.push({id,category:f.get("c"),name:f.get("n").trim(),country:f.get("g").trim(),province:f.get("p").trim(),area:f.get("l").trim(),location:["l","p","g"].map(x=>f.get(x).trim()).join(", "),type:"Not recorded",lat:la,lon:lo});save();$("#sh").classList.remove("on");draw()}}
+/* ---------- map: full Google Maps with a key, otherwise a basic Google map. Same engine as the website ---------- */
+const GK="infraguard-gmaps-key",MCOL={HIGH:"#d92d20",MEDIUM:"#e08a00",LOW:"#1a8f5a","NO DATA":"#6b7686"},ZM={Global:3,Province:8,Area:15};
+const hasPos=b=>b.lat||b.lon;
+const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=ok;s.onerror=()=>no(new Error("load failed"));document.head.append(s)});
+function gLoad(key){if(window.google&&google.maps&&google.maps.importLibrary)return Promise.resolve();
+ return gmP||(gmP=new Promise((ok,no)=>{window.__gmReady=ok;loadJS("https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)+"&v=weekly&loading=async&callback=__gmReady").catch(e=>{gmP=null;no(e)})}))}
+const popup=b=>{const k=risk(b.id);return `<div style="color:#0f1b2d;font:14px/1.45 system-ui,sans-serif;max-width:210px"><b style="font-size:15px">${esc(b.name)}</b><br>${esc(b.category)} #${b.id} · ${esc(b.location)}<br><b style="color:${MCOL[rcat(k)]}">${rcat(k)} · ${k}/100</b> (${reps(b.id).length} reports)<br>${rec(prio(b.id))}</div>`};
+const tx=()=>{const b=S.b.find(x=>x.id===msel);return {Global:"Global view",Province:"Province view",Area:"Area view"}[mscope]+(b?" · "+b.name:"")};
+function mList(){const l=$("#mlist");if(l)l.innerHTML=ranked().map((b,i)=>{const k=risk(b.id);return `<button class="it ${cls(k)}${b.id===msel?" sel":""}" data-m="${b.id}"><b><span class="pn" style="background:${MCOL[rcat(k)]}">${i+1}</span>${esc(b.name)}</b><em>${k}</em><span>${hasPos(b)?esc(b.location):"no coordinates yet"}</span></button>`}).join("")}
+async function gDraw(pts,st){const {Map,InfoWindow}=await google.maps.importLibrary("maps"),{AdvancedMarkerElement:A,PinElement:P}=await google.maps.importLibrary("marker");
+ const map=new Map($("#map"),{center:{lat:33.62,lng:73.04},zoom:10,mapId:"DEMO_MAP_ID",streetViewControl:false,fullscreenControl:false}),w=new InfoWindow(),mk={};
+ pts.forEach(({b,i})=>{const p=new P({background:MCOL[rcat(risk(b.id))],borderColor:"#ffffff",glyphColor:"#ffffff",glyph:String(i)}),pos={lat:+b.lat,lng:+b.lon},m=new A({map,position:pos,title:b.name,content:p.element});
+  m.addListener("click",()=>{msel=b.id;mList();MAPS.go()});mk[b.id]={pos,m,b}});
+ MAPS={go(){const x=mk[msel];w.close();if(x){map.setCenter(x.pos);map.setZoom(ZM[mscope]);if(mscope==="Area"){w.setContent(popup(x.b));w.open({map,anchor:x.m})}}st(tx())}};MAPS.go()}
+const eURL=(b,z)=>"https://www.google.com/maps?q="+encodeURIComponent(hasPos(b)?b.lat+","+b.lon:b.location)+"&z="+z+"&output=embed";
+function eDraw(note,st){MAPS={go(){const b=S.b.find(y=>y.id===msel);if(!b)return;$("#mapbox").innerHTML='<iframe id="map" title="Google map" loading="lazy" src="'+eURL(b,ZM[mscope])+'"></iframe>';st((note?note+" ":"")+"Basic Google map · "+tx())}};MAPS.go()}
+async function mapStart(note){
+ const my=++mtok,box=$("#mapbox");if(!box)return;box.innerHTML='<div id="map"></div>';MAPS=null;
+ const key=lsGet(GK),st=t=>{if(my===mtok&&$("#mstat"))$("#mstat").textContent=t};
+ const rk=ranked(),pts=rk.map((b,i)=>({b,i:i+1})).filter(x=>hasPos(x.b));
+ if(!rk.length){$("#map").innerHTML='<p class="empty">No structures yet. Register one first.</p>';return}
+ if(!rk.some(b=>b.id===msel))msel=(pts[0]?pts[0].b:rk[0]).id;
+ mList();st("Loading map…");
+ if(key&&!note){try{await gLoad(key);if(my!==mtok)return;await gDraw(pts,st);return}catch(e){note="Google Maps could not load."}}
+ eDraw(note,st)}
+window.gm_authFailure=()=>{gmP=null;mapStart("Google rejected the key.")};
+document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let x;
+ if(x=g("[data-t]")){tab=x.dataset.t;msg="";draw()}else if(x=g("[data-b]"))open(+x.dataset.b);else if(x=g("[data-f]")){flt=x.dataset.f;draw()}
+ else if(g("[data-reg]"))reg();else if(x=g("[data-s]")){sev=x.dataset.s;document.querySelectorAll("#sv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sev))}
+ else if(x=g("[data-sc]")){mscope=x.dataset.sc;document.querySelectorAll("#msc button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sc===mscope));if(MAPS)MAPS.go()}
+ else if(x=g("[data-m]")){msel=+x.dataset.m;mList();if(MAPS)MAPS.go();$("#scr").scrollTo({top:0,behavior:"smooth"})}
+ else if(g("[data-x]")||e.target.id==="sh")$("#sh").classList.remove("on");else if(x=g("[data-ins]")){$("#sh").classList.remove("on");tab="Inspect";draw();$("#fm").b.value=x.dataset.ins}});
+draw();
+(()=>{const s=document.querySelector(".splash");setTimeout(()=>{s.classList.add("out");setTimeout(()=>s.remove(),600)},2800)})();
+</script>
+</body>
+</html>
